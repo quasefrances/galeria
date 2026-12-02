@@ -90,6 +90,16 @@
   .carregando-pg{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--suave);font-size:12px;letter-spacing:.28em;text-transform:uppercase}
   .carregando-pg .logo{width:200px;color:var(--tinta);animation:pulsa 1.6s ease-in-out infinite}
   @keyframes pulsa{50%{opacity:.35}}
+
+  /* ---------- TEMA BRANCO (?tema=branco) ---------- */
+  body.tema-branco .capa{color:var(--tinta)}
+  body.tema-branco .capa .bg{background-color:#f7f6f3}
+  body.tema-branco .capa::after{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.42) 50%,rgba(239,238,234,.96))}
+  body.tema-branco .capa h1{text-shadow:0 1px 22px rgba(255,255,255,.7)}
+  body.tema-branco .capa .sub{opacity:1}
+  body.tema-branco .capa .btn-ver{border-color:rgba(1,30,10,.75);color:var(--tinta)}
+  body.tema-branco .capa .btn-ver:hover{background:var(--tinta);color:var(--off)}
+  body.tema-branco .capa .assinatura{color:var(--tinta)}
 </style>
 </head>
 <body>
@@ -127,7 +137,9 @@
   var icoBaixar = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
 
   function aviso(t, p){ app.innerHTML = '<div class="aviso"><div class="logo"></div><h2>' + esc(t) + '</h2><p>' + p + '</p></div>'; }
-  var gid = new URLSearchParams(location.search).get('g') || '';
+  var qs = new URLSearchParams(location.search);
+  var gid = qs.get('g') || '';
+  if (qs.get('tema') === 'branco') document.body.classList.add('tema-branco');
   if (!gid) {
     aviso('Ops…', 'Link de galeria inválido.');
   } else {
